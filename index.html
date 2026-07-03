@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 賦能・IA 增能｜智慧科學探究新課堂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#1f4633; --green-700:#2f6b4f; --green-600:#38784f; --green-500:#4f9e6a;
+  --green-100:#e4efe7; --green-50:#f1f7f2;
+  --blue-700:#2f5f8f; --blue-600:#3b6ea5; --blue-500:#5a90c4; --blue-100:#e3edf6;
+  --ink:#1f2a24; --body:#3a4740; --muted:#6a776e;
+  --line:#dce6de; --bg:#f5f8f5; --card:#ffffff; --amber:#c98a2b;
+  --shadow:0 2px 14px rgba(31,70,51,.07); --shadow-lg:0 8px 30px rgba(31,70,51,.11);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  color:var(--body); background:var(--bg); line-height:1.9; font-size:21.5px;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- Layout ---------- */
+.wrap{display:flex; min-height:100vh}
+.sidebar{
+  width:270px; flex-shrink:0; position:sticky; top:0; height:100vh; overflow-y:auto;
+  background:linear-gradient(180deg,#1f4633,#264f39); color:#dfeee4; padding:26px 18px;
+}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.brand .ia{
+  width:44px;height:44px;border-radius:12px;background:#fff;color:var(--green-700);
+  font-weight:900;font-size:21.5px;display:grid;place-items:center;flex-shrink:0;letter-spacing:.5px;
+}
+.brand h1{font-size:18px;color:#fff;line-height:1.35;font-weight:700}
+.brand span{font-size:13.5px;color:#a8ceb6;font-weight:400}
+.nav-hint{font-size:12.5px;color:#8fc0a2;margin:16px 4px 8px;letter-spacing:1px;font-weight:500}
+.nav a{
+  display:flex;gap:10px;align-items:flex-start;color:#cfe6d7;text-decoration:none;
+  padding:9px 11px;border-radius:9px;font-size:16px;line-height:1.4;transition:.16s;
+}
+.nav a:hover{background:rgba(255,255,255,.09);color:#fff}
+.nav a.active{background:rgba(255,255,255,.16);color:#fff;font-weight:500}
+.nav a .n{font-size:12.5px;font-weight:700;color:#8fc0a2;min-width:20px;padding-top:2px}
+.nav a.active .n{color:#bfe6cd}
+.side-foot{margin-top:20px;padding:13px 11px;border-top:1px solid rgba(255,255,255,.13);font-size:13px;color:#93bda2;line-height:1.7}
+
+.main{flex:1;min-width:0}
+.container{max-width:1080px;margin:0 auto;padding:0 40px}
+
+/* ---------- Reading progress ---------- */
+#progress{position:fixed;top:0;left:270px;right:0;height:4px;background:transparent;z-index:60}
+#progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-500),var(--blue-500));transition:width .1s}
+
+/* ---------- Sections ---------- */
+section{padding:70px 0 20px;scroll-margin-top:20px}
+.mod-head{margin-bottom:34px}
+.mod-tag{
+  display:inline-flex;align-items:center;gap:8px;background:var(--green-100);color:var(--green-700);
+  font-weight:700;font-size:14.5px;padding:6px 15px;border-radius:30px;margin-bottom:15px;letter-spacing:.5px;
+}
+.mod-head h2{
+  font-family:"Noto Serif TC",serif;font-size:35px;color:var(--ink);line-height:1.3;font-weight:900;
+  border-left:6px solid var(--green-600);padding-left:16px;
+}
+.mod-head .lead{margin-top:14px;font-size:19px;color:var(--muted);max-width:820px}
+
+/* ---------- Cover ---------- */
+.cover{
+  background:linear-gradient(135deg,#22513a 0%,#2f6b4f 55%,#356b8f 130%);
+  color:#fff;padding:0;position:relative;overflow:hidden;
+}
+.cover-inner{max-width:1080px;margin:0 auto;padding:78px 40px 66px;position:relative;z-index:2}
+.cover .kick{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  padding:7px 18px;border-radius:30px;font-size:16px;font-weight:500;margin-bottom:24px}
+.cover h1{font-family:"Noto Serif TC",serif;font-size:59px;line-height:1.22;font-weight:900;letter-spacing:1px}
+.cover h1 em{font-style:normal;color:#bfe9cd}
+.cover .sub{margin-top:22px;font-size:22.5px;color:#dcefe2;max-width:760px;line-height:1.7}
+.cover-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cover-chips .c{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:12px;
+  padding:12px 17px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:9px;backdrop-filter:blur(4px)}
+.cover-chips .c b{font-size:22.5px}
+.cover-quote{margin-top:36px;background:rgba(255,255,255,.1);border-left:4px solid #bfe9cd;
+  padding:16px 22px;border-radius:0 12px 12px 0;font-size:19px;max-width:640px}
+.cover-meta{margin-top:30px;font-size:16px;color:#a9d3b8;display:flex;flex-wrap:wrap;gap:8px 22px}
+.cover .blob{position:absolute;border-radius:50%;opacity:.16;filter:blur(2px)}
+.b1{width:420px;height:420px;background:#7fd6a0;top:-120px;right:-90px}
+.b2{width:300px;height:300px;background:#5a90c4;bottom:-110px;right:180px;opacity:.14}
+
+/* ---------- Cards & grids ---------- */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card h3{font-size:20.5px;color:var(--ink);font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.card p{font-size:17.5px;color:var(--body)}
+.ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:21.5px;flex-shrink:0}
+.ic-g{background:var(--green-100);color:var(--green-700)}
+.ic-b{background:var(--blue-100);color:var(--blue-700)}
+.ic-a{background:#faf0dd;color:var(--amber)}
+
+/* slide-ref badge */
+.sref{display:inline-block;font-size:12.5px;font-weight:700;color:var(--green-600);background:var(--green-50);
+  border:1px solid var(--green-100);border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.3px}
+
+/* ---------- Feature block (icon + text row) ---------- */
+.rows{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.row .ic{width:44px;height:44px;font-size:23.5px}
+.row h4{font-size:18.5px;color:var(--ink);font-weight:700;margin-bottom:4px}
+.row p{font-size:17px;color:var(--body)}
+.row .tag{margin-left:auto;flex-shrink:0;align-self:center;font-size:14.5px;font-weight:700;color:var(--blue-700);
+  background:var(--blue-100);padding:5px 13px;border-radius:20px;white-space:nowrap}
+
+/* ---------- Principle / note boxes ---------- */
+.note{border-radius:14px;padding:18px 22px;font-size:17.5px;display:flex;gap:14px;align-items:flex-start}
+.note .ic{width:34px;height:34px;font-size:19px}
+.note-g{background:var(--green-50);border:1px solid var(--green-100)}
+.note-b{background:var(--blue-100);border:1px solid #cfe0ef}
+.note-a{background:#fdf6ea;border:1px solid #f0e0c2}
+.note b{color:var(--ink)}
+.note-title{font-weight:700;color:var(--green-700);margin-bottom:3px;font-size:17px}
+
+.sci{background:linear-gradient(180deg,#f1f7f2,#e9f2ec);border:1px dashed #9dc6ac;border-radius:14px;padding:18px 22px;margin-top:6px}
+.sci .lbl{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--green-700);font-size:16px;margin-bottom:8px}
+.sci p{font-size:17px;color:var(--body)}
+.sci ul{margin:8px 0 0 4px;list-style:none}
+.sci li{position:relative;padding-left:20px;font-size:17px;margin:5px 0}
+.sci li::before{content:"◆";position:absolute;left:0;color:var(--green-500);font-size:12.5px;top:4px}
+
+/* ---------- Flow / steps ---------- */
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:6px}
+.step{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px;text-align:center;box-shadow:var(--shadow);position:relative}
+.step .num{width:30px;height:30px;border-radius:50%;background:var(--green-600);color:#fff;font-weight:700;
+  display:grid;place-items:center;margin:0 auto 9px;font-size:16px}
+.step h5{font-size:17px;color:var(--ink);font-weight:700;margin-bottom:5px}
+.step p{font-size:15.5px;color:var(--muted);line-height:1.6}
+.flow .arw{align-self:center;color:var(--green-500);font-size:22.5px;font-weight:700}
+
+/* ---------- Data viz (CSS bars) ---------- */
+.chart{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.chart .ctitle{font-size:17px;font-weight:700;color:var(--ink);text-align:center;margin-bottom:20px}
+.bars{display:flex;align-items:flex-end;gap:16px;height:210px;padding:0 6px;border-bottom:2px solid var(--line)}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:7px}
+.bar{width:100%;max-width:56px;border-radius:7px 7px 0 0;position:relative;transition:.4s}
+.bar .v{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.bar-lbl{font-size:14px;color:var(--muted);text-align:center;line-height:1.4}
+.legend{display:flex;gap:18px;justify-content:center;margin-top:16px;font-size:14.5px;color:var(--body);flex-wrap:wrap}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* comparison table */
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:16.5px}
+.tbl th{background:var(--green-700);color:#fff;text-align:left;padding:13px 16px;font-weight:500;font-size:16px}
+.tbl td{padding:12px 16px;border-top:1px solid var(--line);color:var(--body)}
+.tbl tr:nth-child(even) td{background:#fafcfa}
+.tbl td b{color:var(--ink)}
+
+/* app pill list */
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:22px;padding:7px 15px;font-size:15.5px;
+  color:var(--body);display:inline-flex;align-items:center;gap:7px;box-shadow:var(--shadow)}
+.pill b{color:var(--green-700)}
+
+.sec-alt{background:linear-gradient(180deg,#eef4ef,#f5f8f5)}
+.divider{height:1px;background:var(--line);margin:14px 0}
+
+.mockup{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);overflow:hidden}
+.mockup .bar-top{background:#eef2ee;padding:9px 14px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.mockup .dot{width:11px;height:11px;border-radius:50%}
+.mockup .u{margin-left:10px;font-size:13.5px;color:var(--muted)}
+.mockup .body{padding:20px 22px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:14.5px;color:var(--muted);margin-bottom:5px;font-weight:500}
+.field .inp{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:15.5px;color:#9aa7a0;background:#fafcfa}
+.btn-row{display:flex;gap:9px;margin-top:6px}
+.btnm{border-radius:8px;padding:8px 15px;font-size:14.5px;font-weight:600;color:#fff}
+
+.callout{background:linear-gradient(135deg,var(--green-700),var(--blue-700));color:#fff;border-radius:var(--radius);
+  padding:26px 30px;box-shadow:var(--shadow-lg)}
+.callout h3{color:#fff;font-size:22.5px;margin-bottom:8px;font-weight:700}
+.callout p{color:#e3f0e8;font-size:18px}
+
+footer.site{background:#1f4633;color:#bcd9c6;padding:48px 0 40px;margin-top:40px}
+footer.site .container{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
+footer.site h4{color:#fff;font-size:19px;margin-bottom:10px}
+footer.site p{font-size:16px;line-height:1.8;max-width:440px}
+footer.site .meta{font-size:14.5px;color:#8fb79f;line-height:2}
+
+.mobtop{display:none}
+@media(max-width:940px){
+  .sidebar{display:none}
+  #progress{left:0}
+  .mobtop{display:flex;position:sticky;top:0;z-index:50;background:#22513a;color:#fff;
+    padding:12px 18px;align-items:center;gap:11px}
+  .mobtop .ia{width:34px;height:34px;border-radius:9px;background:#fff;color:var(--green-700);font-weight:900;display:grid;place-items:center}
+  .mobtop b{font-size:17px}
+  .container{padding:0 20px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .cover h1{font-size:38.5px}
+  .cover .sub{font-size:19px}
+  .cover-inner{padding:52px 22px 44px}
+  .mod-head h2{font-size:27px}
+  .row{flex-wrap:wrap}
+  .row .tag{margin-left:0}
+  section{padding:48px 0 14px}
+  #m2,#m4,#m6,#m8{margin:0 -20px !important;padding:48px 20px 20px !important}
+  .tbl{display:block;overflow-x:auto;white-space:nowrap}
+  .flow .arw{display:none}
+  .bars{gap:8px}
+  .bar .v{font-size:12.5px}
+}
+html,body{overflow-x:hidden}
+</style>
+</head>
+<body>
+<div id="progress"><span></span></div>
+<div class="wrap">
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="ia">IA</div>
+    <div><h1>智慧科學探究新課堂</h1><span>AI 賦能・IA 增能</span></div>
+  </div>
+  <div class="nav-hint">課程模組導覽</div>
+  <nav class="nav">
+    <a href="#cover"><span class="n">00</span>課程總覽與理念</a>
+    <a href="#m1"><span class="n">01</span>主流 AI 語言模型</a>
+    <a href="#m2"><span class="n">02</span>Claude 數據探究實務</a>
+    <a href="#m3"><span class="n">03</span>AI 視覺互動與即時助教</a>
+    <a href="#m4"><span class="n">04</span>BYOD 智慧實驗室</a>
+    <a href="#m5"><span class="n">05</span>行動顯微與縮時攝影</a>
+    <a href="#m6"><span class="n">06</span>手機 APP 定量量化</a>
+    <a href="#m7"><span class="n">07</span>數位白板與概念建模</a>
+    <a href="#m8"><span class="n">08</span>AI 搜尋與 NotebookLM</a>
+    <a href="#m9"><span class="n">09</span>教案設計與素養命題</a>
+    <a href="#m10"><span class="n">10</span>總結與未來展望</a>
+  </nav>
+  <div class="side-foot">
+    麗山高中生物科・林獻升<br>AI × 探究與實作課程<br>自學解說・教學播放兩用
+  </div>
+</aside>
+
+<div class="main">
+<div class="mobtop"><div class="ia">IA</div><b>AI 賦能・IA 增能｜智慧科學探究新課堂</b></div>
+
+<!-- ===================== COVER ===================== -->
+<section id="cover" class="cover" style="padding:0">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="cover-inner">
+    <span class="kick">🧪 AI 助力科學探究與寫作課程</span>
+    <h1>AI 賦能，<em>IA</em> 增能<br>打造智慧科學探究新課堂</h1>
+    <p class="sub">將生成式 AI 與行動載具深度整合，融入高中一至三年級自然科學「探究與實作」課程——讓學生跨越技術門檻，把心力重新放回科學思考與發現的本質。</p>
+    <div class="cover-chips">
+      <div class="c"><b>📱</b> BYOD 智慧實驗室</div>
+      <div class="c"><b>📊</b> 定量量化</div>
+      <div class="c"><b>🔄</b> 人類參與迴圈 HITL</div>
+      <div class="c"><b>💬</b> 後設反思提示詞</div>
+      <div class="c"><b>📖</b> NotebookLM</div>
+    </div>
+    <div class="cover-quote">🌱 <b>AI 是你的研究夥伴，不是取代你思考的答案機器。</b></div>
+    <div class="cover-meta">
+      <span>設計者：麗山高中生物科 林獻升老師</span>
+      <span>適用：高中自然科探究與實作</span>
+      <span>形式：自學解說 × 課堂播放</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- ===================== INTRO / 理念 ===================== -->
+<section id="intro">
+  <div class="mod-head">
+    <span class="mod-tag">🎯 課程核心理念 Concept</span>
+    <h2>從 AI 到 IA：不是取代思考，而是增強思考</h2>
+    <p class="lead">本課程的靈魂，是將 <b>AI（Artificial Intelligence，人工智慧）</b> 轉化為 <b>IA（Intelligence Augmentation，智能增強）</b>。AI 不是用來替學生寫報告、代替學生思考，而是作為認知與技術的「智能鷹架」，讓學生從重複的技術勞動中解放，回歸科學發現的樂趣。</p>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:26px">
+    <div class="card"><h3><span class="ic ic-g">🧩</span>什麼是 IA 增強？</h3><p>AI 承擔繁瑣的技術性工作（計算、繪圖、清理數據），讓學生把注意力集中在「提出好問題、解讀證據、建立論證」等高階思維上。</p></div>
+    <div class="card"><h3><span class="ic ic-b">🔄</span>人類參與迴圈 HITL</h3><p>Human-in-the-Loop：AI 提供資訊與建議，但由學生負責判斷、驗證與決策。協作、對話、迭代，共創更好的探究與作品。</p></div>
+    <div class="card"><h3><span class="ic ic-a">💡</span>後設反思提示詞</h3><p>Meta-Prompting：設計好的提問框架，引導 AI 產出更精準、可用、可解釋的結果，同時訓練學生的思考結構。</p></div>
+  </div>
+
+  <div class="callout" style="margin-bottom:26px">
+    <h3>四大應用面向　一套智能增強</h3>
+    <p><b>① 教學</b>：AI 輔助教師設計課程與素養考題。　<b>② 實驗</b>：手機 App 與 AI 視覺進行數據量化與物種鑑定。　<b>③ 導師</b>：引導學生自主學習與問題解答。　<b>④ 行政</b>：提升學校行政與案件處理效能。</p>
+  </div>
+
+  <h3 style="font-size:22.5px;color:var(--ink);margin:34px 0 16px;font-weight:700">探究與實作面臨的五大技術瓶頸 <span class="sref">Slide 4</span></h3>
+  <div class="rows">
+    <div class="row"><span class="ic ic-g">🧪</span><div><h4>實驗設計與變因控制困難</h4><p>不確定如何設定對照組、操縱變因與控制變因。</p></div><span class="tag">影響實驗有效性</span></div>
+    <div class="row"><span class="ic ic-g">🖥️</span><div><h4>數據收集與儀器操作門檻高</h4><p>不熟悉感測器、量測工具或軟體操作流程。</p></div><span class="tag">影響數據品質</span></div>
+    <div class="row"><span class="ic ic-g">📈</span><div><h4>數據處理與分析能力不足</h4><p>不熟悉統計方法、圖表繪製或誤差分析。</p></div><span class="tag">難以得出可靠結論</span></div>
+    <div class="row"><span class="ic ic-g">📝</span><div><h4>科學寫作與表達能力不足</h4><p>不清楚如何撰寫摘要、圖表說明與結果討論。</p></div><span class="tag">影響學術表達</span></div>
+    <div class="row"><span class="ic ic-g">🧠</span><div><h4>跨領域知識整合困難</h4><p>難以連結理論、現象與生活情境，形成完整論證。</p></div><span class="tag">限制探究深度</span></div>
+  </div>
+
+  <div class="note note-g" style="margin-top:22px">
+    <span class="ic ic-g">✅</span>
+    <div><div class="note-title">解決方案：BYOD 智慧實驗室 × AI 協同工作流 <span class="sref">Slide 5</span></div>
+    <p>學生用自己手邊的手機與平板，配合簡便的放大鏡與量化 App（ColorMeter、計數器等），把傳統模糊的感官感覺（「溶液顏色變深了」「心跳加快了」）精準轉化為可定量的科學數據，為後續的探究寫作與論證奠定客觀基礎。核心目標一句話：<b>提出好問題、設計好方法、獲得好證據、形成好解釋、進行好反思。</b></p></div>
+  </div>
+</section>
+
+<!-- ===================== MODULE 1 ===================== -->
+<section id="m1">
+  <div class="mod-head">
+    <span class="mod-tag">01　主流 AI 語言模型</span>
+    <h2>四大模型精準分工，不是互相替代</h2>
+    <p class="lead">ChatGPT、Copilot、Claude、Gemini 各具獨特技術優勢。教師與學生應依任務特性採取「精準分工」策略——選對工具，才能事半功倍。 <span class="sref">Slide 6</span></p>
+  </div>
+
+  <table class="tbl" style="margin-bottom:26px">
+    <tr><th style="width:15%">模型</th><th style="width:23%">核心優勢</th><th>探究課程中的角色定位</th></tr>
+    <tr><td><b>ChatGPT</b><br><span style="font-size:13.5px;color:var(--muted)">OpenAI</span></td><td>自然語言邏輯推導、數理運算、程式碼檢閱</td><td>科學腦力激盪夥伴：發想研究主題、設定自變因與控制變因、初步實驗設計。</td></tr>
+    <tr><td><b>Copilot</b><br><span style="font-size:13.5px;color:var(--muted)">Microsoft</span></td><td>深度整合 Windows 11、Edge、Office 365</td><td>校園安全環境下的研究助理：即時檢索、長文摘要，享文獻版權與隱私防護。</td></tr>
+    <tr><td><b>Claude</b><br><span style="font-size:13.5px;color:var(--muted)">Anthropic</span></td><td>程式撰寫能力強、邏輯嚴謹</td><td>數據科學家 × 前端工程師：用自然語言就能分析數據、自動寫 Python 繪圖。</td></tr>
+    <tr><td><b>Gemini</b><br><span style="font-size:13.5px;color:var(--muted)">Google</span></td><td>多模態（文字/圖片/影片/音訊）、Google 生態整合</td><td>多媒體生成、顯微影像辨識、隨拍隨問的生態實習。</td></tr>
+  </table>
+
+  <div class="note note-b" style="margin-bottom:30px">
+    <span class="ic ic-b">🧭</span>
+    <div><div class="note-title" style="color:var(--blue-700)">模型選擇原則</div>
+    <p>依任務類型選最合適的模型 ・ 善用多模型互補提升產出品質 ・ 保持人類參與迴圈（HITL）確保可信 ・ 搭配後設反思提示詞持續優化輸出。<b>核心精神：人類提問（科學好奇心）→ AI 輔助（工具與模型）→ 人類判斷與創造。</b></p></div>
+  </div>
+
+  <h3 style="font-size:21.5px;color:var(--ink);margin:10px 0 16px;font-weight:700">① ChatGPT — 對話式大型語言模型 <span class="sref">Slide 7</span></h3>
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-g">📈</span>提升理解</h3><p style="font-size:16px">快速釐清概念與原理。</p></div>
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-g">📋</span>優化流程</h3><p style="font-size:16px">協助設計與規劃探究流程。</p></div>
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-g">🔍</span>分析支持</h3><p style="font-size:16px">協助數據解讀與可視化。</p></div>
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-g">✍️</span>寫作輔助</h3><p style="font-size:16px">結構化撰寫與潤飾表達。</p></div>
+  </div>
+  <div class="sci" style="margin-bottom:30px">
+    <span class="lbl">🧭 教學提示</span>
+    <p>探究初期最怕「不知道要研究什麼」。可請 ChatGPT 扮演審題委員，用提問幫學生把模糊想法收斂成可操作的研究問題。建議提示詞範例：</p>
+    <ul><li>「我想研究校園植物，請幫我列出 5 個可測量、有對照組、適合高中生的探究問題，並標出各自的自變因與應變因。」</li></ul>
+  </div>
+
+  <h3 style="font-size:21.5px;color:var(--ink);margin:10px 0 16px;font-weight:700">② Microsoft Copilot — 與 Office 生態深度整合 <span class="sref">Slide 8–9</span></h3>
+  <div class="grid g2" style="margin-bottom:16px">
+    <div class="card"><h3><span class="ic ic-b">🛡️</span>校園安全環境</h3><p>在受保障的校園網路下進行即時檢索與長文摘要，享文獻版權與資訊隱私防護，特別適合師生帳號使用。</p></div>
+    <div class="card"><h3><span class="ic ic-b">📄</span>Edge PDF 側邊欄自學</h3><p>閱讀艱澀 PDF 講義（如「最小可存活族群 MVP」）時，用 Edge 右側 Copilot 側邊欄提問，AI 能將文字與「滅絕漩渦」示意圖對照，闡明小族群因遺傳漂變、近親交配導致高死亡率的因果關係。</p></div>
+  </div>
+  <div class="sci" style="margin-bottom:16px">
+    <span class="lbl">🔬 科學原理補充：滅絕漩渦 Extinction Vortex</span>
+    <p>當族群數量降到某個臨界點，會陷入自我加速的惡性循環：族群小 → 遺傳多樣性下降、近親交配增加 → 適應力與存活率下降 → 族群更小……如此反覆盤旋而下，最終走向滅絕。這正是保育生物學中「最小可存活族群（MVP）」概念的重要性所在。</p>
+  </div>
+  <div class="note note-g" style="margin-bottom:14px">
+    <span class="ic ic-g">📚</span>
+    <div><div class="note-title">建議自學流程</div><p>開啟 PDF → 提問與理解（釐清概念與脈絡）→ 定量化（擷取數據與比較）→ 整理與輸出（筆記、大綱、引用）→ 後設反思（檢視理解與應用）。</p></div>
+  </div>
+</section>
+
+<!-- ===================== MODULE 2 ===================== -->
+<section id="m2" class="sec-alt" style="margin:0 -40px;padding:70px 40px 40px;border-radius:0">
+ <div style="max-width:1000px;margin:0 auto">
+  <div class="mod-head">
+    <span class="mod-tag">02　Claude 數據探究實務</span>
+    <h2>擅長程式與數據：你的探究加速器</h2>
+    <p class="lead">Claude 在學術界與工程界以強大的程式撰寫與邏輯嚴謹著稱。即使不懂程式的學生或教師，也能用自然語言請 Claude 分析數據、自動在背景寫 Python 繪出高畫質圖表。以下用「植物氣孔觀察」與「運動生理」兩個真實課堂案例貫穿。 <span class="sref">Slide 10</span></p>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:26px">
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-g">⚡</span>提升效率</h3><p style="font-size:16px">自動化繁瑣的程式與數據工作。</p></div>
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-g">📊</span>強化定量</h3><p style="font-size:16px">提供可靠分析與視覺化呈現。</p></div>
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-b">🤝</span>支援 HITL</h3><p style="font-size:16px">人類負責提問判斷，AI 負責計算整理。</p></div>
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-a">💬</span>後設提示</h3><p style="font-size:16px">用明確策略引導更貼近需求的分析。</p></div>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">實務 1：開發「植物氣孔觀察實驗數據分析系統」 <span class="sref">Slide 11</span></h3>
+  <div class="grid g2" style="margin-bottom:28px;align-items:start">
+    <div class="mockup">
+      <div class="bar-top"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="u">🔬 植物氣孔觀察實驗數據分析系統</span></div>
+      <div class="body">
+        <div class="grid g2" style="gap:12px">
+          <div class="field"><label>組別名稱 *</label><div class="inp">例：第1組</div></div>
+          <div class="field"><label>植物名稱 *</label><div class="inp">例：竹柏</div></div>
+          <div class="field"><label>植物類型</label><div class="inp">雙子葉 ▾</div></div>
+          <div class="field"><label>棲地類型</label><div class="inp">陸生 ▾</div></div>
+          <div class="field"><label>上表皮氣孔數量</label><div class="inp">個/視野</div></div>
+          <div class="field"><label>下表皮氣孔數量</label><div class="inp">個/視野</div></div>
+        </div>
+        <div class="btn-row"><span class="btnm" style="background:var(--green-600)">＋ 新增數據</span><span class="btnm" style="background:var(--blue-600)">⬇ 匯出 CSV</span><span class="btnm" style="background:#b0483f">✕ 清除</span></div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row" style="box-shadow:none"><span class="ic ic-g">👥</span><div><h4>學生登錄</h4><p>輸入上/下表皮氣孔數量與大小，全班數據即時整合。</p></div></div>
+      <div class="row" style="box-shadow:none"><span class="ic ic-g">🖥️</span><div><h4>Claude 自動生成</h4><p>含隨機抽樣、CSV 匯出功能的繁體中文網頁介面，一鍵完成。</p></div></div>
+      <div class="row" style="box-shadow:none"><span class="ic ic-g">📊</span><div><h4>低門檻班級應用</h4><p>數據即時匯總與初步視覺化，大幅簡化實驗室收集步驟。</p></div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">實務 2：氣孔數量比較長條圖 <span class="sref">Slide 12</span></h3>
+  <div class="chart" style="margin-bottom:16px">
+    <div class="ctitle">不同植物上表皮 vs. 下表皮氣孔數量（個 / 視野）</div>
+    <div class="bars">
+      <div class="bar-col"><div class="bar" style="height:12%;background:var(--blue-500)"><span class="v">8</span></div><div class="bar" style="height:78%;background:var(--green-600)"><span class="v">52</span></div><div class="bar-lbl">樟樹<br>(陸生雙子葉)</div></div>
+      <div class="bar-col"><div class="bar" style="height:9%;background:var(--blue-500)"><span class="v">6</span></div><div class="bar" style="height:88%;background:var(--green-600)"><span class="v">58</span></div><div class="bar-lbl">軟枝黃蟬<br>(陸生雙子葉)</div></div>
+      <div class="bar-col"><div class="bar" style="height:52%;background:var(--blue-500)"><span class="v">34</span></div><div class="bar" style="height:56%;background:var(--green-600)"><span class="v">37</span></div><div class="bar-lbl">鴨跖草<br>(單子葉)</div></div>
+      <div class="bar-col"><div class="bar" style="height:72%;background:var(--blue-500)"><span class="v">48</span></div><div class="bar" style="height:4%;background:var(--green-600)"><span class="v">0</span></div><div class="bar-lbl">睡蓮<br>(浮葉水生)</div></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--blue-500)"></i>上表皮氣孔</span><span><i style="background:var(--green-600)"></i>下表皮氣孔</span></div>
+  </div>
+  <div class="sci" style="margin-bottom:28px">
+    <span class="lbl">🔬 構造與功能的跨科證據</span>
+    <ul>
+      <li><b>陸生雙子葉植物</b>（樟樹、軟枝黃蟬）氣孔幾乎全在下表皮，以減少水分蒸散。</li>
+      <li><b>浮葉水生植物</b>（睡蓮）氣孔分佈在上表皮，因下表皮貼水面，需在上方進行氣體交換。</li>
+      <li>教學延伸提問：「如果把睡蓮的葉子翻面浮在水上，氣孔會被『淹住』嗎？這對氣體交換有什麼影響？」</li>
+    </ul>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:26px;align-items:start">
+    <div>
+      <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">實務 3–4：氣孔大小與植物類型比較 <span class="sref">Slide 13–14</span></h3>
+      <div class="chart">
+        <div class="ctitle">不同植物葉片氣孔長度比較（μm）</div>
+        <div class="bars" style="height:170px">
+          <div class="bar-col"><div class="bar" style="height:55%;background:var(--green-600)"><span class="v">28.6</span></div><div class="bar-lbl">植物A</div></div>
+          <div class="bar-col"><div class="bar" style="height:66%;background:var(--green-500)"><span class="v">34.2</span></div><div class="bar-lbl">植物B</div></div>
+          <div class="bar-col"><div class="bar" style="height:42%;background:var(--blue-600)"><span class="v">22.1</span></div><div class="bar-lbl">植物C</div></div>
+          <div class="bar-col"><div class="bar" style="height:80%;background:var(--green-700)"><span class="v">41.8</span></div><div class="bar-lbl">植物D</div></div>
+          <div class="bar-col"><div class="bar" style="height:61%;background:var(--blue-500)"><span class="v">31.7</span></div><div class="bar-lbl">植物E</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">雙子葉 vs. 單子葉的結構差異</h3>
+      <table class="tbl">
+        <tr><th>特徵</th><th>雙子葉</th><th>單子葉</th></tr>
+        <tr><td>保衛細胞</td><td><b>腎形</b></td><td><b>啞鈴形</b></td></tr>
+        <tr><td>氣孔分佈</td><td>多在下表皮</td><td>常在葉片兩面</td></tr>
+        <tr><td>葉脈</td><td>網狀脈</td><td>平行脈</td></tr>
+      </table>
+      <div class="note note-a" style="margin-top:14px"><span class="ic ic-a">💡</span><div><p>教學提示：氣孔<b>密度高不代表孔徑大</b>。有些植物氣孔多但單孔小，這是水分流失與 CO₂ 攝入之間的演化平衡——引導學生思考「功能取捨」。</p></div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">實務 5：氣孔數量與大小相關性分析 <span class="sref">Slide 15</span></h3>
+  <div class="note note-b" style="margin-bottom:16px"><span class="ic ic-b">📉</span><div><div class="note-title" style="color:var(--blue-700)">建立量化證據鏈</div><p>學生假設：「氣孔密度越高，氣孔是否越小？」Claude 讀取數據後繪製散佈圖，帶學生做皮爾森相關檢定（範例結果 <b>r = −0.72，p &lt; 0.001，n = 30</b>，呈中強度負相關），並學習如何合理解釋離群值（Outliers）——這是論證建模最關鍵的科學素養訓練。</p></div></div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:22px 0 14px;font-weight:700">實務 6–8：運動生理數據整理與分析 <span class="sref">Slide 16–18</span></h3>
+  <p style="margin-bottom:14px">本實驗探討不同運動項目（跑操場、原地跳 150 下、開合跳 300 下、折返跑 40 次）對心跳與代謝指標的影響。原始表格混亂難解讀，Claude 讀入後自動用 JavaScript 與 Python 清洗數據、計算各組平均增幅並繪圖。</p>
+  <div class="flow" style="margin-bottom:16px">
+    <div class="step"><div class="num">1</div><h5>上傳資料</h5><p>心率、VO₂、RPE、運動時間序列 CSV</p></div>
+    <div class="arw">→</div>
+    <div class="step"><div class="num">2</div><h5>IA 協助處理</h5><p>清理格式化、缺值/異常偵測</p></div>
+    <div class="arw">→</div>
+    <div class="step"><div class="num">3</div><h5>量化視覺化</h5><p>統計分析、圖表生成、指標摘要</p></div>
+    <div class="arw">→</div>
+    <div class="step"><div class="num">4</div><h5>人類判讀</h5><p>驗證合理性、補背景、提出追問</p></div>
+    <div class="arw">→</div>
+    <div class="step"><div class="num">5</div><h5>報告與反思</h5><p>結果撰寫、後設反思提示詞</p></div>
+  </div>
+  <div class="sci">
+    <span class="lbl">🔬 科學機制延伸：為什麼高強度運動心率上升最多？</span>
+    <ul>
+      <li>範例發現：2A 組跑操場心率增加最多（125 → 160）；1A 組休息指標高但運動後反而下降，屬異常值，值得追查測量誤差或個體差異。</li>
+      <li>背後機制：高強度運動時肌肉耗氧劇增，有氧呼吸不敷所需 → 無氧呼吸產生乳酸堆積 → 身體提高心輸出量加速運送氧氣與代謝廢物，故心率顯著上升。</li>
+    </ul>
+  </div>
+
+  <div class="callout" style="margin-top:26px">
+    <h3>⭐ 一句話記住 Claude 的定位</h3>
+    <p>Claude 擅長「程式」與「數據」，但真正的科學洞見，來自你的提問、判斷與想像。</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== MODULE 3 (Gemini + Vision) ===================== -->
+<section id="m3">
+  <div class="mod-head">
+    <span class="mod-tag">03　AI 視覺互動與即時助教</span>
+    <h2>當 AI 不只會讀文字，更能「看見」實驗現場</h2>
+    <p class="lead">當前的 AI 透過手機或平板相機，能成為實驗室裡 24 小時在線的助教，即時辨識樣本、判讀圖表、指引操作。先從多模態能力最強的 Gemini 談起。 <span class="sref">Slide 19–33</span></p>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">Google Gemini — 多模態 × Google 生態整合 <span class="sref">Slide 19–25</span></h3>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-g">🖼️</span>Imagen 科學示意圖</h3><p style="font-size:16.5px">「植物的水分平衡之旅」等高解析科普圖：左側微觀呈現低張/等張/高張溶液下的滲透與質壁分離，右側呈現保衛細胞控氣孔開閉與光/溫/濕/風四大蒸散因子。海報發表的完美素材。 <span class="sref">S20</span></p></div>
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-g">🎬</span>Veo 3 教學影片</h3><p style="font-size:16.5px">依文字描述生成高畫質科學慢動作影片，如大藍閃蝶翅膀鱗片的物理結構與偏光反射——一鍵生成肉眼難拍的微觀影片。 <span class="sref">S21</span></p></div>
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-b">🖥️</span>Gemini Canvas</h3><p style="font-size:16.5px">用自然語言直接在畫布寫出網頁，生成氣孔形態測量數據平台與生理數據統計介面，並自動附上「統計分析結論與觀察」文字。 <span class="sref">S22–25</span></p></div>
+  </div>
+  <div class="sci" style="margin-bottom:30px">
+    <span class="lbl">🔬 科學原理補充：滲透作用與質壁分離</span>
+    <p>細胞置於<b>高張溶液</b>（如 1M 糖水）時，水分由細胞內滲出，原生質體收縮、與細胞壁分離，即「質壁分離（Plasmolysis）」；置於<b>低張溶液</b>時水分滲入而膨脹。這正是氣孔開閉的動力來源——保衛細胞吸水膨脹則氣孔開，失水則閉。Gemini Imagen 能把這條「從細胞到個體」的因果鏈畫成一張圖。</p>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">相機即時視覺辨識：四大工具的助教應用 <span class="sref">Slide 26–33</span></h3>
+  <div class="rows" style="margin-bottom:16px">
+    <div class="row"><span class="ic ic-g">📹</span><div><h4>ChatGPT 即時視訊</h4><p>相機對準樣本（寵物、植物標本、心搏週期示意圖），AI 即時辨識物種、分析行為，用語音講解心室收縮/舒張期時二尖瓣、三尖瓣、半月瓣的開閉。 <span class="sref">S27–28</span></p></div></div>
+    <div class="row"><span class="ic ic-b">🔎</span><div><h4>Copilot 視覺辨識</h4><p>截圖細胞構造圖，幾秒內標記細胞核、粒線體、高基氏體、葉綠體位置並說明功能；Edge PDF 結合語音導讀「物種豐富度與均勻度」。 <span class="sref">S29–30</span></p></div></div>
+    <div class="row"><span class="ic ic-g">🌿</span><div><h4>Gemini Live Video 隨拍隨問</h4><p>戶外生態調查時鏡頭對準物件，即時回答「這是什麼材質？」「這朵花有什麼形態特徵？」——野外踏青與跨領域探究的利器。 <span class="sref">S31</span></p></div></div>
+    <div class="row"><span class="ic ic-b">⚙️</span><div><h4>Google AI Studio 開發者級分析</h4><p>上傳顯微錄影或切片照片，在 System Instructions 設定 AI 扮演嚴謹科學評審，對細胞分裂或生物行為做多模態特徵提取與量化，並可依影片內容命題。 <span class="sref">S32–33</span></p></div></div>
+  </div>
+  <div class="note note-a"><span class="ic ic-a">⚠️</span><div><div class="note-title" style="color:var(--amber)">教學風險提醒</div><p>AI 視覺辨識會有錯誤（尤其近似物種、模糊影像）。務必貫徹 HITL：AI 的判讀是「待驗證的假設」，要求學生用圖鑑、教材或實測交叉查證，別把 AI 說的當標準答案。</p></div></div>
+</section>
+
+<!-- ===================== MODULE 4 (BYOD) ===================== -->
+<section id="m4" class="sec-alt" style="margin:0 -40px;padding:70px 40px 40px;border-radius:0">
+ <div style="max-width:1000px;margin:0 auto">
+  <div class="mod-head">
+    <span class="mod-tag">04　BYOD 智慧實驗室</span>
+    <h2>用學生手邊的裝置，打造低成本高效率的數位實驗室</h2>
+    <p class="lead">BYOD（Bring Your Own Device）配合學校行動載具，打破傳統設備昂貴且短缺的限制。從課前預習到課中協作、課後繳交，形成完整的無紙化學習閉環。 <span class="sref">Slide 34–47</span></p>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:26px">
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-g">📖</span>Google Classroom 預習</h3><p style="font-size:16.5px">課前發佈「水蚤心搏實驗」PDF 手冊與慢動作影片，學生在家先懂原理，縮短實驗室摸索時間、提升成功率。 <span class="sref">S35</span></p></div>
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-b">📝</span>Google Docs 合作編輯</h3><p style="font-size:16.5px">學生把顯微照片（軟骨、硬骨等結締組織）貼入報告共同編輯，教師線上批閱給分與評語，實現無紙化形成性評量。 <span class="sref">S36</span></p></div>
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-a">📌</span>Padlet 協作牆</h3><p style="font-size:16.5px">投影 QR 碼，各組 3 秒掃描進入；內建 AI 繪圖補足找不到的標本；全班影像匯聚一牆，打破「資訊孤島」。 <span class="sref">S37–39</span></p></div>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">實驗室硬體與平板部署細節 <span class="sref">Slide 40–43</span></h3>
+  <div class="grid g2" style="margin-bottom:16px;align-items:start">
+    <div class="rows">
+      <div class="row" style="box-shadow:none"><span class="ic ic-g">🔬</span><div><h4>標準小組配置</h4><p>每組：光學顯微鏡、解剖顯微鏡、實驗托盤、培養皿、蓋玻片 + 平板載具；前方大投影展示優異組別成果。</p></div></div>
+      <div class="row" style="box-shadow:none"><span class="ic ic-b">📱</span><div><h4>一鏡一平板</h4><p>左平板顯示電子圖譜對照，右平板開 Padlet 隨時拍照上傳；邊觀察邊比對標準圖譜。</p></div></div>
+    </div>
+    <div class="note note-g" style="height:100%"><span class="ic ic-g">🔑</span><div><div class="note-title">課堂管理小撇步 <span class="sref">S42</span></div><p>所有平板<b>預先登入同一個 Google 共用帳號</b>，直接存取相同共享雲端硬碟與 Classroom 任務，省去課堂頻繁切換帳號的時間——這是讓數位實驗室「跑得順」的關鍵細節。</p></div></div>
+  </div>
+
+  <div class="sci" style="margin-bottom:26px">
+    <span class="lbl">🌱 教學價值：從「老師說」到「學生發現」</span>
+    <ul>
+      <li>學生在平板上放大洋蔥表皮細胞質壁分離圖示，動手切片前先理解細胞壁與原生質絲相對位置，降低操作失誤。 <span class="sref">S43–44</span></li>
+      <li>兩位學生一起做玻片、用手指在平板上指認保衛細胞特徵——數位載具促進同儕科學對話。 <span class="sref">S45</span></li>
+      <li>跨班級（204、206、207、210 班）大數據共享牆匯聚動物組織學照片，擴大樣本量、比較切片品質，培養統計與比較素養。 <span class="sref">S46–47</span></li>
+    </ul>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== MODULE 5 (行動顯微 + 縮時) ===================== -->
+<section id="m5">
+  <div class="mod-head">
+    <span class="mod-tag">05　行動顯微與縮時攝影</span>
+    <h2>讓每位學生都有「保存顯微視野」的權利</h2>
+    <p class="lead">從最陽春的手機夾式放大鏡，到手機夾接目鏡，再到縮時攝影記錄動態變化——用低成本方案把肉眼難以捕捉的微觀與時間變化，變成可寫進報告的第一手證據。 <span class="sref">Slide 48–58</span></p>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">三級行動顯微方案 <span class="sref">Slide 48–52</span></h3>
+  <div class="flow" style="margin-bottom:26px">
+    <div class="step"><div class="num">1</div><h5>手機夾式放大鏡</h5><p>15–30 倍迷你鏡頭夾上手機，直接拍植物子房、心皮、胚珠，免昂貴解剖顯微鏡。</p></div>
+    <div class="arw">→</div>
+    <div class="step"><div class="num">2</div><h5>手機直拍目鏡</h5><p>雙手穩固手機對準顯微鏡目鏡，拍下活體水蚤微觀影像做縮時。</p></div>
+    <div class="arw">→</div>
+    <div class="step"><div class="num">3</div><h5>手機夾接目鏡</h5><p>專屬手機夾固定於目鏡管，解決手震跑焦，適合長時間觀測水蚤心搏或色素展開。</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:26px;align-items:start">
+    <div>
+      <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">縮時攝影：光合色素分離 <span class="sref">Slide 53–55</span></h3>
+      <p style="margin-bottom:12px">手機架三腳支架開縮時功能，對準展開液試管。葉綠素 a、葉綠素 b、葉黃素、胡蘿蔔素因在展開液中<b>溶解度不同</b>，以不同速度在濾紙上分離。縮時把 20 分鐘濃縮成 10 秒，色素移動軌跡一目了然。</p>
+      <div class="chart">
+        <div class="ctitle">層析：四種色素在濾紙上的相對移動距離（Rf 概念）</div>
+        <div class="bars" style="height:150px">
+          <div class="bar-col"><div class="bar" style="height:90%;background:#f0a500"><span class="v">胡蘿蔔素</span></div><div class="bar-lbl">最快</div></div>
+          <div class="bar-col"><div class="bar" style="height:66%;background:#c9b400"><span class="v">葉黃素</span></div><div class="bar-lbl">次快</div></div>
+          <div class="bar-col"><div class="bar" style="height:44%;background:var(--green-500)"><span class="v">葉綠素a</span></div><div class="bar-lbl">較慢</div></div>
+          <div class="bar-col"><div class="bar" style="height:30%;background:var(--green-700)"><span class="v">葉綠素b</span></div><div class="bar-lbl">最慢</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">縮時在科學寫作的學術價值</h3>
+      <div class="note note-b" style="margin-bottom:14px"><span class="ic ic-b">⏱️</span><div><p>靜態照片難以描述「隨時間發生的變化」（向光性、根的生長、色素展開）。縮時讓學生能在報告中置入 QR 碼連結影片，並精準寫出：「展開第 5 分鐘葉綠素 a 與 b 開始分離，至第 15 分鐘展開距離達最大值……」——顯著提升論證深度。</p></div></div>
+      <div class="sci">
+        <span class="lbl">🔬 為什麼色素跑得不一樣快？</span>
+        <p>紙層析靠「毛細現象 + 溶解度差異」分離。越易溶於非極性展開液、與濾紙吸附力越弱的色素跑得越遠（如胡蘿蔔素）；極性較強的葉綠素 b 與濾紙作用強，跑得最慢。這就是 Rf 值（移動距離／溶劑前緣距離）的物理基礎。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note note-g"><span class="ic ic-g">🔍</span><div><div class="note-title">Google Lens 智慧鏡頭輔助判讀 <span class="sref">S58</span></div><p>顯微鏡下看到雙子葉植物莖切片卻不會判讀維管束？用手機拍照丟 Google Lens 檢索，系統自動比對資料庫，協助鑑定木質部、韌皮部與形成層的相對位置。</p></div></div>
+</section>
+
+<!-- ===================== MODULE 6 (App 定量) ===================== -->
+<section id="m6" class="sec-alt" style="margin:0 -40px;padding:70px 40px 40px;border-radius:0">
+ <div style="max-width:1000px;margin:0 auto">
+  <div class="mod-head">
+    <span class="mod-tag">06　手機 APP 定量量化</span>
+    <h2>把「感覺」變成「數字」——本課程最核心的實踐</h2>
+    <p class="lead">傳統實驗常用主觀感覺描述變化（「顏色變黃了」「心跳很快」）。本模組教學生用手機 App，把模糊感覺轉化為精確、客觀、可比較的數據。這是通過科展與小論文評審的第一步。 <span class="sref">Slide 59–70</span></p>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:24px;align-items:start">
+    <div class="card"><h3><span class="ic ic-g">🎨</span>ColorMeter 吸色計</h3><p>鏡頭對準溶液，瞄準圈內精確讀取 RGB 與 Hex 色碼（如紫色 R:135, G:62, B:132 → <code style="background:#873e84;color:#fff;padding:1px 7px;border-radius:4px">#873E84</code>）。照光實驗中，A 組綠光通道由 35 變 83（變淺綠），成為光反應發生的無可爭議定量數據。 <span class="sref">S60–61</span></p></div>
+    <div class="card"><h3><span class="ic ic-b">⚗️</span>Titration ColorCam 滴定</h3><p>傳統滴定最難用人眼判定終點。此 App 用相機偵測顏色，當溶液由無色剛轉為微粉紅（終點），發出震動與音效提醒——對<b>色盲、色弱學生非常友善</b>，也提升全班判讀一致性。 <span class="sref">S62</span></p></div>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">計數器 App：解決水蚤心搏的計數痛點 <span class="sref">Slide 63–66</span></h3>
+  <div class="grid g2" style="margin-bottom:16px;align-items:start">
+    <div class="note note-a"><span class="ic ic-a">😵</span><div><div class="note-title" style="color:var(--amber)">傳統痛點</div><p>水蚤心跳每分鐘達 200–300 次。「一人看鏡數點、一人持錶計時」常因斷墨、手酸、眼疲勞產生數十次誤差，數據完全不可信。</p></div></div>
+    <div class="note note-g"><span class="ic ic-g">✅</span><div><div class="note-title">Tally Counter 改良</div><p>看螢幕數心跳、手指敲平板，每敲一次自動累加並發提示音。最嚴謹做法「雙手機計數法」：一機慢動作錄影、一機播放並點擊計數（如 12 秒 25 次 → 換算每分鐘）、一機精確計時，徹底解決高頻生物數據採集難題。</p></div></div>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:22px 0 14px;font-weight:700">Phyphox：把手機變成物理感測實驗室 <span class="sref">Slide 67–68</span></h3>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-b">🏃</span>力學</h3><p style="font-size:16px">加速度、陀螺儀角速度。</p></div>
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-b">🔊</span>聲學</h3><p style="font-size:16px">聲音強度（分貝）、頻率。</p></div>
+    <div class="card"><h3 style="font-size:17px"><span class="ic ic-b">💡</span>工具</h3><p style="font-size:16px">光感應（測光合強度）、氣壓計（測高度/密閉氣壓）。</p></div>
+  </div>
+  <div class="sci" style="margin-bottom:26px">
+    <span class="lbl">🔬 跨學科探究範例：低頻噪音對心血管的影響</span>
+    <p>人坐重低音喇叭旁、手戴智慧手環、手機綁胸前。Phyphox 記錄喇叭振動（加速度 G 力）與聲壓級（分貝），同時手環記錄心率變異度（HRV），用數據探討低頻噪音對人體心血管系統的即時生理影響——這是物理 × 生物的漂亮跨科題。由德國亞琛工業大學開發，免費。</p>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">自然學科探究實作推薦工具總表 <span class="sref">Slide 69</span></h3>
+  <table class="tbl" style="margin-bottom:20px">
+    <tr><th>學科</th><th>推薦工具</th><th>主要功能</th><th>平台</th></tr>
+    <tr><td><b>物理</b></td><td>Phyphox</td><td>手機感測器定量（加速度、聲、光、氣壓）</td><td>免費</td></tr>
+    <tr><td><b>化學</b></td><td>Titration ColorCam</td><td>相機偵測滴定變色終點</td><td>免費/付費</td></tr>
+    <tr><td><b>生物</b></td><td>ColorMeter / Seek / Tally Counter</td><td>顏色定量、物種鑑定、高頻計數</td><td>免費</td></tr>
+    <tr><td><b>生物</b></td><td>ImageJ</td><td>細胞計數與影像測量分析</td><td>免費（電腦）</td></tr>
+    <tr><td><b>地科</b></td><td>Google Earth Engine</td><td>地貌變化縮時與遙測分析</td><td>免費</td></tr>
+  </table>
+  <div class="callout"><h3>📏 定量數據 = 論文的說服力</h3><p>「R:135,G:62,B:132 → R:57,G:83,B:10」或「pH3 心率 250 次/分、pH7 為 310 次/分」——客觀數據讓你的論文站得住腳，也是科展與小論文脫穎而出的關鍵。</p></div>
+ </div>
+</section>
+
+<!-- ===================== MODULE 7 (數位白板) ===================== -->
+<section id="m7">
+  <div class="mod-head">
+    <span class="mod-tag">07　數位白板與概念建模</span>
+    <h2>從「畫錯就全擦掉」到「可編輯、可同步」的合作建模</h2>
+    <p class="lead">傳統手繪概念圖無法保留草稿、改錯得重來，不利模型精進。數位白板提供無限畫布、圖案庫與即時同步，讓小組協作建模與腦力激盪更順暢。 <span class="sref">Slide 71–74</span></p>
+  </div>
+  <div class="grid g2" style="margin-bottom:20px">
+    <div class="card"><h3><span class="ic ic-g">🖊️</span>Apple 無邊記 Freeform</h3><p>用平板繪圖筆手繪標註消化系統解剖圖（唾腺、食道、肝、胃、胰、小腸、大腸、直腸），拉線補充各器官生理功能，圖片直接上傳 Padlet 分享。 <span class="sref">S73</span></p></div>
+    <div class="card"><h3><span class="ic ic-b">🎨</span>Canva 共用白板</h3><p>左側輸入不同 pH 值下過氧化氫酶分解 H₂O₂ 產生氣泡高度的數據表，右側貼「製備酵素溶液」卡通流程圖，圖文並茂讓小組報告直達發表等級。 <span class="sref">S74</span></p></div>
+  </div>
+  <div class="note note-g"><span class="ic ic-g">🤝</span><div><div class="note-title">合作學習優勢</div><p>小組成員可用各自平板<b>同時</b>在同一畫布上繪製、標記、拉箭頭，所有修改即時同步，非常適合跨學科概念建模——例如共同建構「光合作用光反應與碳反應關係圖」。</p></div></div>
+</section>
+
+<!-- ===================== MODULE 8 (AI 搜尋 + NotebookLM) ===================== -->
+<section id="m8" class="sec-alt" style="margin:0 -40px;padding:70px 40px 40px;border-radius:0">
+ <div style="max-width:1000px;margin:0 auto">
+  <div class="mod-head">
+    <span class="mod-tag">08　結構化 AI 搜尋與 NotebookLM</span>
+    <h2>從資訊海撈針，到有引用、可查證的知識庫</h2>
+    <p class="lead">探究寫作前期要收集大量文獻與背景知識。傳統搜尋只給一堆連結；新一代 AI 搜尋能直接閱讀、整理、標註來源，而 NotebookLM 更能建立「只根據你上傳資料回答」的閉環知識庫。 <span class="sref">Slide 75–79</span></p>
+  </div>
+  <div class="grid g3" style="margin-bottom:24px">
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-g">🌐</span>Arc Search</h3><p style="font-size:16.5px">「Browse for me」功能直接閱讀前 6–10 個網頁，自動整理成懶人包（如藍嬰症的先天原因、治療與影片），省下大量文獻篩選時間。 <span class="sref">S75</span></p></div>
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-b">🧠</span>Felo Search</h3><p style="font-size:16.5px">不只搜尋，還把複雜科學資訊自動轉成樹狀「心智圖」，多分支呈現，讓學生對研究背景一目了然、理清邏輯。 <span class="sref">S76</span></p></div>
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-a">📎</span>Perplexity AI</h3><p style="font-size:16.5px">每個關鍵論點後標記<b>引用連結</b>（如林務局或研究論文）。查「斑腿樹蛙入侵對台灣生態的影響」時養成尊重智財、交叉查證的學術素養。 <span class="sref">S77</span></p></div>
+  </div>
+
+  <h3 style="font-size:20.5px;color:var(--ink);margin:6px 0 14px;font-weight:700">Google NotebookLM — 閉環個人知識庫 <span class="sref">Slide 78–79</span></h3>
+  <div class="grid g2" style="align-items:start">
+    <div class="note note-g" style="height:100%"><span class="ic ic-g">🔒</span><div><div class="note-title">為什麼能防「幻覺」？</div><p>把本學期選修生物講義、實驗手冊與文獻（如 12 個 PDF）上傳後，AI <b>僅根據你上傳的資料</b>回答，徹底解決通用 LLM 憑空捏造科學數據的問題，安全而精確。學生可將對話存為筆記，或一鍵生成聽覺型 Podcast 語音摘要。</p></div></div>
+    <div class="sci" style="height:100%">
+      <span class="lbl">📋 實務問答範例：三種肌肉比較</span>
+      <p>輸入「比較骨骼肌、心肌與平滑肌的異同」，NotebookLM 依講義從兩大向度結構化對比：</p>
+      <ul>
+        <li><b>骨骼肌</b>：長柱狀、多核、有橫紋、隨意肌。</li>
+        <li><b>心肌</b>：有分支、單核、有橫紋、不隨意肌。</li>
+        <li><b>平滑肌</b>：紡錘狀、單核、無橫紋、不隨意肌。</li>
+      </ul>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== MODULE 9 (教案 + 命題) ===================== -->
+<section id="m9">
+  <div class="mod-head">
+    <span class="mod-tag">09　教案設計與素養命題</span>
+    <h2>AI 不只是學生的夥伴，更是教師的智能秘書</h2>
+    <p class="lead">從探究教案設計到素養導向命題，AI 協助教師對齊 108 課綱跨科概念、優化誘答選項、開發互動練習題，顯著減輕備課負擔。 <span class="sref">Slide 80–84</span></p>
+  </div>
+  <div class="rows" style="margin-bottom:22px">
+    <div class="row"><span class="ic ic-g">🗂️</span><div><h4>Claude 生成探究教案</h4><p>「校園生物觀察——誰住在這裡？非生物因子如何影響生物分布」基本資料卡：規劃主題、年段、節數、引導式探究層次，並對齊跨科概念。 <span class="sref">S80</span></p></div></div>
+    <div class="row"><span class="ic ic-g">✏️</span><div><h4>ChatGPT Canvas 命題修改</h4><p>貼入「細胞觀察實驗考題」，用指令要求「每題增加 (E) 選項提高難度」「優化誘答選項」，AI 即時在畫布編輯出高品質素養單選題。 <span class="sref">S81</span></p></div></div>
+    <div class="row"><span class="ic ic-b">🔬</span><div><h4>Gemini Canvas 顯微測量練習</h4><p>開發互動校正模擬器：學生輸入目鏡格數，即時換算細胞實際尺寸（如 250 μm），攻克「目鏡微測器 vs. 載物台微測器換算」難關。 <span class="sref">S82</span></p></div></div>
+    <div class="row"><span class="ic ic-b">🎥</span><div><h4>Google AI Studio 影片命題</h4><p>上傳真實顯微觀察錄影，AI 讀懂細胞分裂狀態或原生質流動，設計出真正需要「觀察與推理」的動態情境題。 <span class="sref">S83</span></p></div></div>
+    <div class="row"><span class="ic ic-a">💬</span><div><h4>Edcafe AI 即時評量反思</h4><p>學生答「溫度對過氧化氫酶活性的影響」，AI 即時批改並指出：「你指出了影響，但缺少對『高溫變性』結構改變與反應速率關係的說明」，引導即時自我修正。 <span class="sref">S84</span></p></div></div>
+  </div>
+  <div class="sci">
+    <span class="lbl">💬 後設反思提示詞（Meta-Prompting）示範</span>
+    <p>好的提示詞是教師的隱形生產力。命題時可這樣寫：</p>
+    <ul><li>「你是負責高中生物的命題委員。請把下列知識點改寫成一題素養導向題組：情境需真實可信、不可為裝飾性情境，選項要有合理誘答，並附雙向細目表（認知層次 × 學習內容）與詳解。」</li></ul>
+  </div>
+</section>
+
+<!-- ===================== MODULE 10 (總結) ===================== -->
+<section id="m10">
+  <div class="mod-head">
+    <span class="mod-tag">10　總結與未來展望</span>
+    <h2>科學探究 × AI，是理性數據，也是跨領域美學</h2>
+    <p class="lead">AI 與教育的融合正在重塑課堂。透過工具串接，師生能把探究大綱快速轉化為視覺作品，也能在課後享有 24 小時的專屬學科導師。 <span class="sref">Slide 85</span></p>
+  </div>
+  <div class="grid g3" style="margin-bottom:26px">
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-g">📽️</span>Gamma 自動簡報</h3><p style="font-size:16.5px">把探究大綱快速轉化為視覺優美的簡報，讓學生專注內容而非排版。</p></div>
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-b">🤖</span>嵌入式專屬導師</h3><p style="font-size:16.5px">把封閉式 NotebookLM 筆記本或客製化機器人（Gem）嵌入 Google Classroom，課後也有 24 小時學科導師。</p></div>
+    <div class="card"><h3 style="font-size:18px"><span class="ic ic-a">🎨</span>跨領域美學</h3><p style="font-size:16.5px">科學與 AI 的結合不只提煉理性數據，更是一種跨領域美學的展現。</p></div>
+  </div>
+
+  <h3 style="font-size:21.5px;color:var(--ink);margin:6px 0 16px;font-weight:700">🌟 貫穿全課程的五大心法</h3>
+  <div class="rows" style="margin-bottom:26px">
+    <div class="row"><span class="ic ic-g">①</span><div><h4>AI → IA：增強而非取代</h4><p>把 AI 當認知鷹架，人保有提問、判斷與創造的主導權。</p></div></div>
+    <div class="row"><span class="ic ic-b">②</span><div><h4>HITL：人類參與迴圈</h4><p>AI 的輸出是「待驗證的假設」，最終由人負責決策與意義。</p></div></div>
+    <div class="row"><span class="ic ic-g">③</span><div><h4>定量量化：讓數據會說話</h4><p>把感覺轉成數字，是科學論證與通過評審的第一步。</p></div></div>
+    <div class="row"><span class="ic ic-a">④</span><div><h4>後設反思提示詞</h4><p>用好的提問框架，同時優化 AI 產出與自己的思考結構。</p></div></div>
+    <div class="row"><span class="ic ic-b">⑤</span><div><h4>NotebookLM：可查證的知識庫</h4><p>基於自有資料回答，防幻覺、重引用、養學術倫理。</p></div></div>
+  </div>
+
+  <div class="callout"><h3>核心目標，一句話</h3><p>提出好問題、設計好方法、獲得好證據、形成好解釋、進行好反思——讓學生跨越技術障礙，回到科學探究的本質。感謝您的聆聽！ 🌱</p></div>
+</section>
+
+</div><!-- /container -->
+
+<footer class="site">
+  <div class="container">
+    <div>
+      <h4>AI 賦能・IA 增能｜智慧科學探究新課堂</h4>
+    </div>
+    <div class="meta">
+      設計者：麗山高中生物科　林獻升老師<br>
+      課程主軸：AI × 探究與實作<br>
+      內容模組：10 大主題 ・ 對應原簡報 Slide 1–85<br>
+      用途：自學解說 × 教學播放兩用
+    </div>
+  </div>
+</footer>
+</div><!-- /main -->
+</div><!-- /wrap -->
+<script>
+// active nav + progress
+const links=[...document.querySelectorAll('.nav a')];
+const bar=document.querySelector('#progress span');
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function onScroll(){
+  const h=document.documentElement;
+  const pct=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  bar.style.width=pct+'%';
+  let cur=secs[0];
+  for(const s of secs){ if(s.getBoundingClientRect().top<=140) cur=s; }
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur.id));
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('load',onScroll);
+</script>
+</body>
+</html>
